@@ -1,0 +1,8 @@
+{
+  "description": "Explicit allow-list of repositories this integration may touch. Enforced by scripts/preflight.ps1 and scripts/verify-tools.ps1. The GitHub MCP server itself is additionally constrained by the token's repository scope.",
+  "repositories": [
+    "RealKarthiksai/2D-3D",
+    "RealKarthiksai/roomscan-recon"
+  ],
+  "mode": "read-only"
+}
