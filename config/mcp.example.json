@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "_comment": [
+    "Example only. Do NOT put a real token here.",
+    "At runtime, scripts/render-config.ps1 replaces the ${GITHUB_PERSONAL_ACCESS_TOKEN}",
+    "placeholder with the token read from the OS keyring via 'gh auth token',",
+    "writing the result to config/rendered/ (git-ignored) and never to this file."
+  ],
+  "mcp": {
+    "github": {
+      "type": "local",
+      "command": [
+        "docker",
+        "run",
+        "-i",
+        "--rm",
+        "--read-only",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e",
+        "GITHUB_READ_ONLY=1",
+        "-e",
+        "GITHUB_TOOLSETS=repos,issues,pull_requests,actions,code_security,search",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "environment": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "enabled": true
+    }
+  }
+}
