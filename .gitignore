@@ -1,0 +1,19 @@
+# Secrets and local overrides
+.env
+.env.*
+*.secret
+*.token
+config/mcp.local.json
+config/rendered/
+
+# Rendered configs may contain tokens at runtime
+rendered/
+tmp/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
